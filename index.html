@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RWD - Real World Donation</title>
+
+<style>
+body {
+    margin:0;
+    font-family:'Pretendard',sans-serif;
+    background:#0f0f0f;
+    color:#fff;
+}
+
+/* HEADER */
+header {
+    padding:100px 20px;
+    text-align:center;
+    background:linear-gradient(135deg,#7b2cbf,#3c096c);
+}
+header h1 {
+    font-size:4rem;
+    margin:0;
+}
+header p {
+    opacity:.8;
+}
+
+/* GRID */
+.container {
+    max-width:1200px;
+    margin:auto;
+    padding:40px;
+}
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+    gap:25px;
+}
+
+.card {
+    background:#1a1a1a;
+    border-radius:20px;
+    overflow:hidden;
+    transition:.3s;
+    cursor:pointer;
+}
+.card:hover {
+    transform:translateY(-8px);
+}
+.card img {
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+.card-body {
+    padding:15px;
+}
+.tag {
+    font-size:.7rem;
+    background:#7b2cbf;
+    padding:5px 10px;
+    border-radius:10px;
+}
+
+/* BUTTON */
+.btn {
+    width:100%;
+    padding:10px;
+    border:none;
+    margin-top:10px;
+    border-radius:10px;
+    background:linear-gradient(135deg,#9d4edd,#7b2cbf);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* MODAL */
+.modal {
+    display:none;
+    position:fixed;
+    top:0;left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+}
+.modal-content {
+    background:#1a1a1a;
+    max-width:500px;
+    margin:100px auto;
+    padding:30px;
+    border-radius:20px;
+}
+
+/* INPUT */
+textarea, input {
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border-radius:10px;
+    border:none;
+}
+
+/* FOOTER */
+footer {
+    margin-top:60px;
+    padding:40px;
+    background:#111;
+    font-size:.8rem;
+    line-height:1.6;
+    opacity:.7;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>RWD</h1>
+    <p>Real World Donation</p>
+    <p><strong>Support Human Potential, Not Speculation</strong></p>
+</header>
+
+<div class="container">
+
+<h2>🔥 Rising Talents</h2>
+
+<div class="grid">
+
+<div class="card" onclick="openModal('김민준')">
+    <img src="https://source.unsplash.com/400x300/?soccer,young">
+    <div class="card-body">
+        <span class="tag">⚽ Football</span>
+        <h3>김민준</h3>
+        <p>U-18 공격수</p>
+        <button class="btn">응원하기</button>
+    </div>
+</div>
+
+<div class="card" onclick="openModal('이수아')">
+    <img src="https://source.unsplash.com/400x300/?kpop">
+    <div class="card-body">
+        <span class="tag">🎤 Idol</span>
+        <h3>이수아</h3>
+        <p>데뷔 준비 중</p>
+        <button class="btn">응원하기</button>
+    </div>
+</div>
+
+<div class="card" onclick="openModal('박준호')">
+    <img src="https://source.unsplash.com/400x300/?gaming">
+    <div class="card-body">
+        <span class="tag">🎮 eSports</span>
+        <h3>박준호</h3>
+        <p>상위 1% 플레이어</p>
+        <button class="btn">응원하기</button>
+    </div>
+</div>
+
+</div>
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+<div class="modal-content">
+
+<h3 id="modalName"></h3>
+
+<p>이 인재를 응원하는 메시지를 남겨주세요.</p>
+
+<textarea id="comment" placeholder="응원 메시지 작성"></textarea>
+
+<button class="btn" onclick="submitComment()">응원 & 이벤트 참여</button>
+
+<button class="btn" onclick="closeModal()" style="background:#444;">닫기</button>
+
+</div>
+</div>
+
+<footer>
+
+<h3>📌 서비스 이용 안내 및 법적 고지</h3>
+
+<p>
+본 플랫폼(RWD)은 개인의 성장 가능성을 응원하는 후원 기반 서비스입니다.  
+모든 후원은 금전적 수익을 보장하지 않으며, 투자 상품이 아닙니다.
+</p>
+
+<p>
+이벤트는 누구나 무료로 참여 가능하며, 후원 여부 및 금액과 당첨 확률은 무관합니다.  
+본 이벤트는 사행성 요소를 배제한 프로모션으로 운영됩니다.
+</p>
+
+<p>
+일부 경품의 경우 관련 법령에 따라 제세공과금(22%)이 부과될 수 있습니다.
+</p>
+
+<p>
+서비스 내 콘텐츠는 참고 정보이며, 실제 결과를 보장하지 않습니다.  
+플랫폼은 중개 역할만 수행합니다.
+</p>
+
+<p>
+© 2026 RWD. All Rights Reserved.
+</p>
+
+</footer>
+
+<script>
+
+let selectedName = "";
+
+function openModal(name){
+    selectedName = name;
+    document.getElementById("modal").style.display="block";
+    document.getElementById("modalName").innerText=name;
+}
+
+function closeModal(){
+    document.getElementById("modal").style.display="none";
+}
+
+function submitComment(){
+    let comment = document.getElementById("comment").value;
+
+    if(!comment){
+        alert("응원 메시지를 입력해주세요");
+        return;
+    }
+
+    alert(selectedName + " 응원 완료! 이벤트 자동 응모되었습니다 🎉");
+
+    closeModal();
+}
+
+</script>
+
+</body>
+</html>
